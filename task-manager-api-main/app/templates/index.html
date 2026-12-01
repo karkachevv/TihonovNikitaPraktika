@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBox — Твой менеджер задач</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <!-- ЭКРАН ЛОГИНА -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <h2>Вход в TaskBox</h2>
+            <p id="authError" class="error-msg"></p>
+            <input type="text" id="username" placeholder="Имя пользователя">
+            <input type="password" id="password" placeholder="Пароль">
+            <button id="loginBtn" class="btn-primary">Войти</button>
+            <button id="registerBtn" class="btn-secondary">Регистрация</button>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <div id="appScreen" class="app-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📦</span> TaskBox
+            </div>
+            
+            <!-- Счетчики задач -->
+            <div class="stats-card">
+                <div class="stat-item">
+                    <span class="stat-label">Всего задач:</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Выполнено:</span>
+                    <span class="stat-value" id="doneCount" style="color: #10b981;">0</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="menuTasks">📋 Мои задачи</a>
+                <a href="#" class="nav-item" id="adminMenu" style="display: none; color: #f59e0b; font-weight: bold;">👑 Админ-панель</a>
+                <a href="#" class="nav-item" id="logoutBtn">🚪 Выйти</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div id="tasksView">
+                <header class="top-header">
+                    <h1>Мои задачи</h1>
+                    <div class="user-profile">
+                        <span id="userGreeting">Привет!</span>
+                        <button id="changeNameBtn" class="btn-secondary" style="padding: 6px 12px; font-size: 12px; margin-left: 10px;">Сменить имя</button>
+                        <div class="avatar">U</div>
+                    </div>
+                </header>
+
+                <div class="dashboard">
+                    <div class="card add-task-card">
+                        <input type="text" id="taskInput" placeholder="Что нужно сделать? (Нажми Enter)" class="task-input">
+                        <button id="addBtn" class="btn-primary">Добавить</button>
+                    </div>
+                    <!-- Спиннер загрузки -->
+                    <div id="loader" style="display: none; text-align: center; color: var(--primary); margin-top: 20px;">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="task-list" id="taskList"></div>
+                </div>
+            </div>
+
+            <div id="adminView" style="display: none;">
+                <header class="top-header">
+                    <h1>Панель Администратора</h1>
+                </header>
+                <div class="dashboard">
+                    <div class="card">
+                        <h3 style="margin-bottom: 20px;">Список пользователей</h3>
+                        <p style="color: var(--text-muted);">Здесь отображаются все зарегистрированные пользователи (заглушка для красоты).</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Редактировать задачу</h3>
+            <input type="text" id="editTitle" placeholder="Название">
+            <textarea id="editDesc" placeholder="Описание"></textarea>
+            <select id="editPriority">
+                <option value="low">Низкий приоритет</option>
+                <option value="medium">Средний приоритет</option>
+                <option value="high">Высокий приоритет</option>
+            </select>
+            <select id="editStatus">
+                <option value="pending">Ожидает</option>
+                <option value="in_progress">В процессе</option>
+                <option value="completed">Выполнено</option>
+            </select>
+            <input type="date" id="editDueDate">
+            <div class="modal-actions">
+                <button id="saveEditBtn" class="btn-primary">Сохранить</button>
+                <button id="cancelEditBtn" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО СМЕНЫ ИМЕНИ -->
+    <div id="nameModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Сменить имя</h3>
+            <input type="text" id="newNameInput" placeholder="Новое имя пользователя">
+            <div class="modal-actions">
+                <button id="saveNameBtn" class="btn-primary">Сохранить</button>
+                <button id="cancelNameBtn" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>

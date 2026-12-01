@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pwdlib[argon2]
+jinja2
+python-multipart
